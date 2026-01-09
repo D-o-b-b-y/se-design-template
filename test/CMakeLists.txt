@@ -5,7 +5,7 @@ set(MEMCHECK "valgrind")
 add_library(doctest-main OBJECT
   "doctest.cpp"
 )
-target_compile_features(doctest-main PUBLIC cxx_std_20)
+target_compile_features(doctest-main PUBLIC cxx_std_23)
 
 function(add_task_tests TASK_DIR TASK_NAME LIBRARIES)
   file(GLOB files "${TASK_DIR}/*.cpp")
@@ -25,7 +25,7 @@ function(add_task_tests TASK_DIR TASK_NAME LIBRARIES)
       PRIVATE
         ${LIBRARIES}
     )
-    target_compile_features(${TASK_NAME}-${testcase} PUBLIC cxx_std_20)
+    target_compile_features(${TASK_NAME}-${testcase} PUBLIC cxx_std_23)
     set_target_properties(${TASK_NAME}-${testcase} PROPERTIES
       LINKER_LANGUAGE CXX
     )

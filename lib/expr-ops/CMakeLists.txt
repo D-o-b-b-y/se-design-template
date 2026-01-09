@@ -15,7 +15,7 @@ target_link_libraries(expr-ops
     expr-tree
 )
 
-target_compile_features(expr-ops PUBLIC cxx_std_20)
+target_compile_features(expr-ops PUBLIC cxx_std_23)
 set_target_properties(expr-ops
   PROPERTIES
   LINKER_LANGUAGE CXX
